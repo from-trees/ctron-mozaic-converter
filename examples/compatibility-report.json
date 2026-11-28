@@ -1,0 +1,152 @@
+{
+  "reviewId": "27d23b543aafb0a2754c1a458333e7a5b232b6855d5cdf1e8a34c8ec8f3a944a",
+  "adapterVersion": 1,
+  "specCommit": "6b28f97b6202028a5ff94deca2b2c13e0f5f1065",
+  "stockThicknessInches": {},
+  "products": [
+    {
+      "path": "shop-door.moz",
+      "sha256": "f7ef0aa48e05f5c335afde0a38cb18cb0d5364ca06dd27721b521215325a2a8d",
+      "id": "26e1be21e1e07fc88878b480",
+      "diagnostics": [
+        {
+          "status": "exact",
+          "path": "Product",
+          "message": "Envelope converted from millimetres to inches."
+        },
+        {
+          "status": "unresolved",
+          "path": "parameters.dat",
+          "message": "Source construction defaults unavailable."
+        },
+        {
+          "status": "unsupported",
+          "path": "CabProdParts/PartOpsXml",
+          "message": "Source machining omitted; inspect operation counts before fabricating."
+        },
+        {
+          "status": "unresolved",
+          "path": "Product/hardware",
+          "message": "Reconcile the listed source fittings, joint fasteners and drilling in the destination catalog."
+        },
+        {
+          "status": "approximate",
+          "path": "reveal",
+          "message": "Using 1/8 inch destination reveal for this draft."
+        },
+        {
+          "status": "exact",
+          "path": "Product/sections",
+          "message": "Cabinet category and leaf or drawer count retained."
+        },
+        {
+          "status": "unresolved",
+          "path": "Materials",
+          "message": "Destination materials, stock and rates apply. Source cost fields omitted."
+        },
+        {
+          "status": "approximate",
+          "path": "parts",
+          "message": "Opening layout only. Destination construction generates stock, fronts and interiors."
+        }
+      ],
+      "name": "Shop reference door",
+      "sourceLibrary": "CTRON examples",
+      "sourceId": "EXAMPLE",
+      "format": "9",
+      "dimensionsInches": {
+        "width": 17.716535433070867,
+        "height": 34.25196850393701,
+        "depth": 22.04724409448819
+      },
+      "sourceUnit": "mm",
+      "stretch": {
+        "W": "True",
+        "H": "True",
+        "D": "True"
+      },
+      "parameterFile": {
+        "path": null,
+        "sha256": null,
+        "recognizedParameters": 0
+      },
+      "productParameters": {},
+      "sourceParts": [
+        {
+          "type": "Door",
+          "name": "Door",
+          "quantity": "1",
+          "blankMM": [
+            "700",
+            "450"
+          ],
+          "equations": {},
+          "pose": {
+            "X": "450",
+            "Y": "0",
+            "Z": "140",
+            "A1": "-90",
+            "A2": "90",
+            "A3": "0",
+            "Face": null
+          }
+        }
+      ],
+      "doorHardware": [
+        {
+          "HingeType": "Example hinge",
+          "HingeEdge": "Left",
+          "HingeCenterLines": null,
+          "DoorStyle": null
+        }
+      ],
+      "drawerHardware": [],
+      "fasteners": [],
+      "partOperations": [
+        {
+          "partIndex": 0,
+          "name": "Door",
+          "operations": [
+            {
+              "kind": "OperationHole",
+              "attributes": {}
+            }
+          ]
+        }
+      ],
+      "operations": {
+        "OperationHole": 1
+      },
+      "materialOverrides": {},
+      "limitsMM": {
+        "minW": null,
+        "minH": null,
+        "minD": null,
+        "MaxW": null,
+        "MaxH": null,
+        "MaxD": null
+      },
+      "candidate": {
+        "version": 1,
+        "id": "moz-26e1be21e1e07fc88878b480",
+        "name": "Shop reference door",
+        "root": {
+          "type": "section",
+          "id": "opening",
+          "sectionType": "doors",
+          "properties": {
+            "doorCount": 1
+          }
+        },
+        "reveal": 0.125,
+        "cabinetCategory": "base",
+        "width": 17.716535433070867,
+        "height": 34.25196850393701,
+        "depth": 22.04724409448819,
+        "constructionProfile": {
+          "hingeSystem": "unresolved"
+        }
+      }
+    }
+  ]
+}

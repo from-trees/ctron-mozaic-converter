@@ -1,3 +1,32 @@
 # CTRON Mozaik converter
 
-Mozaik product library compatibility review and translation into CTRON.
+A local Python 3 converter for Mozaik product libraries. It reads the original product files, produces a product-by-product compatibility report, and packages selected editable cabinet drafts for Cabinitron. No network or Mozaik installation is required to run the converter.
+
+Targets the [CTRON v1.0.0 specification](https://github.com/from-trees/ctron-parametric-object/tree/6b28f97b6202028a5ff94deca2b2c13e0f5f1065). Propose changes to the exchange contract upstream first.
+
+## Review and import
+
+1. Run `python3 mozaic.py review "Library.zip" --output review.json`. A library folder or individual .moz file also works. Supplying the full library allows the converter to find its parameters and companion model paths.
+2. Inspect each product's diagnostics, source part schedule, material overrides, hardware, formulas and machining records. The report contains shop-specific information and can be kept local. An eligible product has a candidate definition and selection ID. Use the reviewId from the top of the report in the next step.
+3. Run `python3 mozaic.py pack "Library.zip" --review-id REVIEW_ID --select PRODUCT_ID --output drafts.cabinitron.zip`. Repeat --select for additional products. A change to the reviewed source records or stock settings requires another review. Up to 100 drafts fit in a package.
+4. In the destination business cabinet catalog, open **Native library packages**, select the business library and open the package. Inspect the entry descriptions before importing the drafts. Verify the saved cabinet, resize it and compare the native parts, hardware, machining and pricing with the source before publishing or fabricating.
+
+For explicit blanks, supply `--stock thicknesses.json` to both commands. This is a JSON object mapping a source role to **destination stock thickness in inches**, for example `{"UEnd":0.75,"Bottom":0.75,"UBack":0.25,"AdjustableShelf":0.75,"Door":0.75}`. Use your stock measurements. The example is not a recommended substitution for material in a source cabinet.
+
+## Supported behavior
+
+| Source | Result |
+| --- | --- |
+| Product Properties XML headers 2/9 and 2/11 | Read name, source ID and library, dimension limits, stretch flags, and envelope. Convert millimetres to inches. |
+| Recognized v5 parameter tables | Resolve library parameters relative to each product, then apply its product overrides. Retain source formulas in the review. A valid middle reveal supplies the draft reveal; differing edge reveals require review. |
+| Rectangular, stretchable base, wall and tall products with a door layout or drawer layout | Create a native section with the source leaf or drawer count. The native editor owns its resize and evaluation behavior. Mixed layouts, unsupported counts, non-cabinet products and SketchUp-driven products are excluded. |
+| Recognized stock roles at verified orientations | Translate measured positions and blank dimensions for supported doors, sides, backs, bottoms and adjustable shelves. Respect mapped thickness. Preserve identifiable hinge hand. Omitted specialty rails are identified individually. Where a supported explicit assembly cannot be built, offer an opening-layout draft with the limitation recorded. |
+| Hardware, materials and joints | Inventory source selections, drawer systems and fastener quantities. Unmatched source hardware remains unresolved. The destination selects the actual hardware, material stock and rates. |
+| Drills, line boring, toolpaths and shapes | Record operation attributes and child records in their source frame for comparison. No source toolpath is issued to a machine. Folded blanks, unsupported poses, source profiles and manufacturing-specific operations require shop review. |
+| Provenance | Record source identifier, source path and library, product digest, parameter-file digest, and the review identity. Native entries carry the product digest and link to the review digest in their description. |
+
+The adapter classifies features as **exact**, **approximate**, **unsupported** or **unresolved**. A package represents a reviewed design draft. Source prices are excluded; Cabinitron computes costs and manufacturing outputs from the destination's native construction and purchasing systems.
+
+## Verification
+
+Run `python3 -m unittest discover -s test`. The checked-in .moz is a small authored test fixture. The two real cabinet libraries used for private verification are available from the publisher. [Cadmate fingerpull cabinets](https://cadmate.helpjuice.com/en_AU/products-cabinets/fingerpull-cabinets-with-ends-to-the-floor) · [Cadmate Miter Fold library](https://cadmate.helpjuice.com/en_AU/products-cabinets/miter-fold-library-instructions) · [Peppermodern appliance library](https://peppermodern.com/resources)
