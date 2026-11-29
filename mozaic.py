@@ -1,5 +1,7 @@
 """Local Mozaik XML product reader and CTRON v1 draft package writer."""
 
+from openings import front_tree
+
 import argparse
 import collections
 import hashlib
@@ -305,17 +307,12 @@ def inspect_product(name, raw, blobs, names, stock):
         or r.get("UseSUModel") == "1"
         or r.get("IsRectShape") != "True"
         or r.get("NoParts") == "True"
-        or (not doors and not drawers)
-        or doors
-        and drawers
-        or len(doors) > 2
-        or len(drawers) > 20
         or any(v < 0.0625 or v > 1000 for v in dims.values())
     ):
         note(
             "unsupported",
             "ProductType",
-            "No eligible rectangular single-layout cabinet; excluded from package.",
+            "Requires a rectangular, editable cabinet without a model-driven exterior.",
         )
         return entry
     if any(r.get(k + "Stretch") != "True" for k in "WHD"):
@@ -337,14 +334,17 @@ def inspect_product(name, raw, blobs, names, stock):
             "reveal",
             "Frameless middle reveal applied as the single native reveal.",
         )
-    root = {
-        "type": "section",
-        "id": "opening",
-        "sectionType": "doors" if doors else "drawer-stack",
-        "properties": (
-            {"doorCount": len(doors)} if doors else {"drawerCount": len(drawers)}
-        ),
-    }
+    try:
+        root = front_tree(r, doors, drawers)
+    except ValueError as error:
+        note("unsupported", "FrontFace", str(error))
+        return entry
+    if root["type"] == "division" or root.get("sectionType") == "open":
+        note(
+            "approximate",
+            "FrontFace",
+            "Opening proportions follow native weighted resizing. Unfaced spans do not specify appliance support, ventilation or clearance.",
+        )
     definition = dict(
         version=1,
         id="moz-" + entry["id"],
@@ -354,7 +354,11 @@ def inspect_product(name, raw, blobs, names, stock):
         cabinetCategory=cat,
         **dims,
     )
-    profile = {"hingeSystem": "unresolved"} if doors else {"drawerSlide": "unresolved"}
+    profile = {}
+    if doors:
+        profile["hingeSystem"] = "unresolved"
+    if drawers:
+        profile["drawerSlide"] = "unresolved"
     stretcher = inches(parms.get("stretcherw", "0"))
     if 0 < stretcher <= 12:
         profile["stretcherWidth"] = stretcher
@@ -368,7 +372,7 @@ def inspect_product(name, raw, blobs, names, stock):
         note(
             "approximate",
             "FrontFace/ProductInterior",
-            "Source section splits, interior trays, and individual front gaps need review against the native layout.",
+            "Interior trays and individual front gaps need review against the translated opening layout.",
         )
     if any(
         float(r.get(k) or 0) for k in ("minW", "minH", "minD", "MaxW", "MaxH", "MaxD")
@@ -386,7 +390,7 @@ def inspect_product(name, raw, blobs, names, stock):
         "Materials",
         "Destination materials, stock and rates apply. Source cost fields omitted.",
     )
-    if stock:
+    if stock and root["type"] != "division" and root.get("sectionType") != "open":
         parts = []
         for i, p in enumerate(pieces):
             role = (p.get("Type") or "").casefold()
