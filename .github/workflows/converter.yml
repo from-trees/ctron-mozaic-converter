@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: from-trees/ctron-parametric-object
-          ref: 5ae20b35a022846383c889154a42d4f76b32142a
+          ref: b3991f329723a75dedfb8afc60e8ac6782cd1c6b
           path: upstream
       - uses: actions/setup-node@v4
         with:

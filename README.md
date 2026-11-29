@@ -51,4 +51,4 @@ Run `review` and `pack` with the same `--stock` map and `--cabinet-corner radius
 
 The fitted-stock reader preserves individual ends, backs, rails, shaped bottoms and shelves, and the separate closed door leaves on each face. Resize width or depth to change the corresponding face span. Paired fronts share its change; stock gauges, fixed returns and the toe clearance stay fixed. The shelf follows the cabinet height. A Gola L channel carries its purchased installation envelope. Verify the supplier section, hinge motion and machining before fabrication.
 
-Whole-corner packages require a reader supporting the [fitted-stock proposal](https://github.com/from-trees/ctron-parametric-object/tree/5ae20b35a022846383c889154a42d4f76b32142a/proposals/fitted-stock). The original v1 adapter remains available for rectangular layouts and standalone bottom export.
+Whole-corner packages require a reader supporting the [fitted-stock proposal](https://github.com/from-trees/ctron-parametric-object/tree/b3991f329723a75dedfb8afc60e8ac6782cd1c6b/proposals/fitted-stock). The original v1 adapter remains available for rectangular layouts and standalone bottom export.

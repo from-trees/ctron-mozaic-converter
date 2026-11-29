@@ -355,7 +355,7 @@ def inspect_product(name, raw, blobs, names, stock, cabinet_corner=None):
         except (TypeError, ValueError) as exc:
             note("unsupported", "Corner assembly", str(exc))
             return entry
-        entry["fittedStockSpec"] = "5ae20b35a022846383c889154a42d4f76b32142a"
+        entry["fittedStockSpec"] = "b3991f329723a75dedfb8afc60e8ac6782cd1c6b"
         entry["cornerTreatment"] = cabinet_corner
         entry["candidate"] = dict(
             version=1,
@@ -363,6 +363,7 @@ def inspect_product(name, raw, blobs, names, stock, cabinet_corner=None):
             name=entry["name"],
             root=dict(id="interior", type="section", sectionType="open"),
             parts=fitted,
+            envelopeDatum="installed",
             cabinetCategory=cat,
             reveal=reveal,
             constructionProfile=dict(hingeSystem="unresolved"),
