@@ -1,0 +1,18 @@
+2
+9
+Mozaik Product Properties File
+<Product ProdName="Corner bottom example" Width="1000" Depth="850" Height="800" IsRectShape="False">
+  <ProductType Type="3" SubType="1"/>
+  <CabProdParts>
+    <CabProdPart Type="Bottom" Name="Bottom" Quan="1" L="960" W="800" X="20" Y="25" Z="100" Face="0">
+      <PartShapeXml Type="0">
+        <ShapePoint X="400" Y="300" PtType="1" Data="15"/>
+        <ShapePoint X="400" Y="0" PtType="0" Data="0"/>
+        <ShapePoint X="960" Y="0" PtType="0" Data="0"/>
+        <ShapePoint X="960" Y="800" PtType="0" Data="0"/>
+        <ShapePoint X="0" Y="800" PtType="0" Data="0"/>
+        <ShapePoint X="0" Y="300" PtType="0" Data="0"/>
+      </PartShapeXml>
+    </CabProdPart>
+  </CabProdParts>
+</Product>

@@ -1,5 +1,6 @@
 """Local Mozaik XML product reader and CTRON v1 draft package writer."""
 
+from bottoms import bottom_profile, component
 from openings import front_tree
 
 import argparse
@@ -264,6 +265,18 @@ def inspect_product(name, raw, blobs, names, stock):
         shape = p.find("PartShapeXml")
         if shape is not None:
             summary["outline"] = operation_record(shape)
+            if (p.get("Type") or "").casefold() == "bottom" and len(shape) != 4:
+                try:
+                    summary["bottomProfile"] = bottom_profile(p)
+                    if summary["bottomProfile"]["insideCorner"] != "sharp":
+                        note(
+                            "unresolved",
+                            "Bottom/PartShapeXml",
+                            "Confirm the inside corner treatment against the source drawing before component export.",
+                        )
+                except (ValueError, TypeError) as err:
+                    note("unsupported", "Bottom/PartShapeXml", str(err))
+
     entry["partOperations"] = [
         {
             "partIndex": i,
@@ -402,6 +415,15 @@ def inspect_product(name, raw, blobs, names, stock):
                 "adjustableshelf": {(180, 0, 0)},
                 "door": {(270, 90, 0)},
             }
+            shape = p.find("PartShapeXml")
+            if role == "bottom" and shape is not None and len(shape) != 4:
+                parts = []
+                note(
+                    "unsupported",
+                    f"CabProdParts/{i}",
+                    "Shaped bottom cannot be included as a rectangular blank.",
+                )
+                break
             if role in {"stretcher", "doorpanel"} and pose not in supported.get(
                 role, set()
             ):
@@ -566,7 +588,7 @@ def package(report, ids):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("action", choices=["review", "pack"])
+    ap.add_argument("action", choices=["review", "pack", "bottom"])
     ap.add_argument("source", type=Path)
     ap.add_argument(
         "--stock",
@@ -576,6 +598,16 @@ def main():
     ap.add_argument("--review-id")
     ap.add_argument("--select", action="append", default=[])
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument(
+        "--part-index", type=int, help="Zero-based sourceParts index for bottom export"
+    )
+    ap.add_argument("--material", help="Destination sheet material for bottom export")
+    ap.add_argument("--grain", choices=["length", "width"])
+    ap.add_argument(
+        "--corner",
+        choices=["radius", "bevel"],
+        help="Confirmed meaning of the source inside corner dimension",
+    )
     args = ap.parse_args()
     stock = json.loads(args.stock.read_text()) if args.stock else {}
     if not isinstance(stock, dict) or any(
@@ -594,6 +626,40 @@ def main():
             raise ValueError(
                 "Review this exact source and stock mapping first. Supply its reviewId."
             )
+        if args.action == "bottom":
+            products = [p for p in report["products"] if [p.get("id")] == args.select]
+            if (
+                len(products) != 1
+                or args.part_index is None
+                or not 0 <= args.part_index < len(products[0].get("sourceParts", []))
+            ):
+                raise ValueError(
+                    "Select one reviewed product and a valid bottom part index"
+                )
+            part = products[0]["sourceParts"][args.part_index]
+            thickness = report["stockThicknessInches"].get("bottom")
+            if (
+                "bottomProfile" not in part
+                or not thickness
+                or not args.material
+                or not args.material.strip()
+                or not args.grain
+            ):
+                raise ValueError(
+                    "Requires a supported bottom profile, Bottom stock thickness, sheet material and grain direction"
+                )
+            result = component(
+                products[0],
+                args.part_index,
+                thickness,
+                args.material.strip(),
+                args.grain,
+                args.corner,
+            )
+            with args.output.open("x") as f:
+                json.dump(result, f, indent=2, allow_nan=False)
+            print(fingerprint)
+            return
         manifest = encoded(package(report, args.select))
         if len(manifest) > 32 * 1024 * 1024 - 1024:
             raise ValueError("Select fewer entries")

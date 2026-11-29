@@ -39,3 +39,43 @@ with tempfile.TemporaryDirectory() as tmp:
     if(!validate(JSON.parse(fs.readFileSync(0))))throw Error(JSON.stringify(validate.errors));
     """
     subprocess.run(["node", "-e", js], input=manifest, cwd=upstream, check=True)
+
+    source = "examples/corner-bottom.moz"
+    stock = Path(tmp) / "stock.json"
+    stock.write_text('{"Bottom": 0.75}')
+    review = Path(tmp) / "bottom-review.json"
+    part = Path(tmp) / "bottom.json"
+    subprocess.run(
+        cli + ["review", source, "--stock", stock, "--output", review], check=True
+    )
+    data = json.loads(review.read_text())
+    subprocess.run(
+        cli
+        + [
+            "bottom",
+            source,
+            "--stock",
+            stock,
+            "--select",
+            data["products"][0]["id"],
+            "--review-id",
+            data["reviewId"],
+            "--part-index",
+            "0",
+            "--grain",
+            "length",
+            "--material",
+            "Example plywood",
+            "--corner",
+            "radius",
+            "--output",
+            part,
+        ],
+        check=True,
+    )
+    subprocess.run(
+        ["node", "-e", js.replace("read('package')", "read('fabricatedComponent')")],
+        input=part.read_bytes(),
+        cwd=upstream,
+        check=True,
+    )
