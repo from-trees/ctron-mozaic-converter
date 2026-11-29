@@ -30,3 +30,17 @@ The adapter classifies features as **exact**, **approximate**, **unsupported** o
 ## Verification
 
 Run `python3 -m unittest discover -s test`. The checked-in .moz is a small authored test fixture. The two real cabinet libraries used for private verification are available from the publisher. [Cadmate fingerpull cabinets](https://cadmate.helpjuice.com/en_AU/products-cabinets/fingerpull-cabinets-with-ends-to-the-floor) · [Cadmate Miter Fold library](https://cadmate.helpjuice.com/en_AU/products-cabinets/miter-fold-library-instructions) · [Peppermodern appliance library](https://peppermodern.com/resources)
+
+## Export an L-shaped cabinet bottom
+
+The review lists a supported bottom under its own `sourceParts` entry as `bottomProfile`. Its six points, blank dimensions and placement come from the bottom panel in millimetres. This works independently of whole-cabinet eligibility. The original point attributes, banding flags and resize equations are retained in the review.
+
+For a horizontal, single sheet bottom, export a CTRON v1 fabricated component at the reviewed size. Use the same source and stock map as the review, the product ID, and the zero-based index of the bottom in its part schedule.
+
+```sh
+python3 mozaic.py bottom Library.zip --stock thicknesses.json \
+  --review-id REVIEW_ID --select PRODUCT_ID --part-index 11 \
+  --material "Birch plywood" --grain length --corner radius --output bottom.json
+```
+
+Supply the actual sheet material, grain direction and Bottom thickness in inches. For a type-1 inside point, confirm the treatment and dimension against a drawing or Mozaik first. Choose `radius` for a tangent quarter-circle or `bevel` for an equal-setback diagonal. Omit the option for a sharp point. The exported inch mesh carries the source placement and a local closed surface. Radial facets deviate from the arc by at most 0.05 mm. This is a shaped blank at one size. Edge banding, installation, toolpaths and resizing require separate review. Additional part machining, curved outer edges and unsupported poses block component export.
