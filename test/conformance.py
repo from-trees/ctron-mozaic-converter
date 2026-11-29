@@ -11,7 +11,7 @@ upstream = Path(sys.argv[1]).resolve()
 with tempfile.TemporaryDirectory() as tmp:
     report = Path(tmp) / "review.json"
     archive = Path(tmp) / "draft.zip"
-    cli = [sys.executable, "mozaic.py"]
+    cli = [sys.executable, "mozaik.py"]
     source = "examples/shop-door.moz"
     subprocess.run(cli + ["review", source, "--output", report], check=True)
     data = json.loads(report.read_text())

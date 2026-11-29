@@ -6,9 +6,9 @@ Targets the [CTRON v1.0.0 specification](https://github.com/from-trees/ctron-par
 
 ## Review and import
 
-1. Run `python3 mozaic.py review "Library.zip" --output review.json`. A library folder or individual .moz file also works. Supplying the full library allows the converter to find its parameters and companion model paths.
+1. Run `python3 mozaik.py review "Library.zip" --output review.json`. A library folder or individual .moz file also works. Supplying the full library allows the converter to find its parameters and companion model paths.
 2. Inspect each product's diagnostics, source part schedule, material overrides, hardware, formulas and machining records. The report contains shop-specific information and can be kept local. An eligible product has a candidate definition and selection ID. Use the reviewId from the top of the report in the next step.
-3. Run `python3 mozaic.py pack "Library.zip" --review-id REVIEW_ID --select PRODUCT_ID --output drafts.cabinitron.zip`. Repeat --select for additional products. A change to the reviewed source records or stock settings requires another review. Up to 100 drafts fit in a package.
+3. Run `python3 mozaik.py pack "Library.zip" --review-id REVIEW_ID --select PRODUCT_ID --output drafts.cabinitron.zip`. Repeat --select for additional products. A change to the reviewed source records or stock settings requires another review. Up to 100 drafts fit in a package.
 4. In the destination business cabinet catalog, open **Native library packages**, select the business library and open the package. Inspect the entry descriptions before importing the drafts. Verify the saved cabinet, resize it and compare the native parts, hardware, machining and pricing with the source before publishing or fabricating.
 
 For explicit blanks, supply `--stock thicknesses.json` to both commands. This is a JSON object mapping a source role to **destination stock thickness in inches**, for example `{"UEnd":0.75,"Bottom":0.75,"UBack":0.25,"AdjustableShelf":0.75,"Door":0.75}`. Use your stock measurements. The example is not a recommended substitution for material in a source cabinet.
@@ -38,7 +38,7 @@ The review lists a supported bottom under its own `sourceParts` entry as `bottom
 For a horizontal, single sheet bottom, export a CTRON v1 fabricated component at the reviewed size. Use the same source and stock map as the review, the product ID, and the zero-based index of the bottom in its part schedule.
 
 ```sh
-python3 mozaic.py bottom Library.zip --stock thicknesses.json \
+python3 mozaik.py bottom Library.zip --stock thicknesses.json \
   --review-id REVIEW_ID --select PRODUCT_ID --part-index 11 \
   --material "Birch plywood" --grain length --corner radius --output bottom.json
 ```
