@@ -5,14 +5,14 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-import mozaic
+import mozaik
 
 SOURCE = Path(__file__).resolve().parents[1] / "examples/shop-door.moz"
 
 
 class ConverterTests(unittest.TestCase):
     def test_supported_panel_and_handedness(self):
-        r = mozaic.inspect(SOURCE, {"door": 18 / 25.4})
+        r = mozaik.inspect(SOURCE, {"door": 18 / 25.4})
         p = r["products"][0]
         self.assertEqual(p["operations"], {"OperationHole": 1})
         d = p["candidate"]
@@ -26,17 +26,17 @@ class ConverterTests(unittest.TestCase):
         self.assertEqual(p["sourceId"], "EXAMPLE")
 
     def test_layout_fallback_and_blocked_categories(self):
-        p = mozaic.inspect(SOURCE, {})["products"][0]
+        p = mozaik.inspect(SOURCE, {})["products"][0]
         self.assertNotIn("parts", p["candidate"])
         raw = SOURCE.read_bytes().replace(b'Type="3" SubType', b'Type="7" SubType')
-        x = mozaic.inspect_product("item.moz", raw, {}, set(), {})
+        x = mozaik.inspect_product("item.moz", raw, {}, set(), {})
         self.assertNotIn("candidate", x)
-        self.assertRaises(ValueError, mozaic.package, {"products": [x]}, [x["id"]])
+        self.assertRaises(ValueError, mozaik.package, {"products": [x]}, [x["id"]])
 
     def test_review_is_bound_to_source_and_stock(self):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)
-            cli = [sys.executable, "mozaic.py"]
+            cli = [sys.executable, "mozaik.py"]
             subprocess.run(
                 cli + ["review", str(SOURCE), "--output", str(out / "report")],
                 check=True,
@@ -77,7 +77,7 @@ class ConverterTests(unittest.TestCase):
             with zipfile.ZipFile(p, "w") as z:
                 z.writestr("Products/bad.moz", b"unknown format")
                 z.writestr("Models/unrelated.skp", b"not interpreted")
-            r = mozaic.inspect(p, {})
+            r = mozaik.inspect(p, {})
             self.assertEqual(len(r["products"]), 1)
             self.assertEqual(
                 r["products"][0]["diagnostics"][0]["status"], "unsupported"

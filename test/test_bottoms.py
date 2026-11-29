@@ -5,14 +5,14 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from bottoms import bottom_profile, component, cross
-import mozaic
+import mozaik
 
 SOURCE = Path(__file__).resolve().parents[1] / "examples/corner-bottom.moz"
 
 
 class BottomTests(unittest.TestCase):
     def setUp(self):
-        self.product = mozaic.inspect(SOURCE, {})["products"][0]
+        self.product = mozaik.inspect(SOURCE, {})["products"][0]
         self.part = ET.fromstring(SOURCE.read_bytes().split(b"\n", 3)[3]).find(
             ".//CabProdPart"
         )
