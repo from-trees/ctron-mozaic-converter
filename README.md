@@ -44,3 +44,11 @@ python3 mozaik.py bottom Library.zip --stock thicknesses.json \
 ```
 
 Supply the actual sheet material, grain direction and Bottom thickness in inches. For a type-1 inside point, confirm the treatment and dimension against a drawing or Mozaik first. Choose `radius` for a tangent quarter-circle or `bevel` for an equal-setback diagonal. Omit the option for a sharp point. The exported inch mesh carries the source placement and a local closed surface. Radial facets deviate from the arc by at most 0.05 mm. This is a shaped blank at one size. Edge banding, installation, toolpaths and resizing require separate review. Additional part machining, curved outer edges and unsupported poses block component export.
+
+## Import a whole two-face corner cabinet
+
+Run `review` and `pack` with the same `--stock` map and `--cabinet-corner radius` or `--cabinet-corner bevel`. Check the marked inside corner against a shop drawing. Supply measured thicknesses for each wood role present, including nailers and fingerpull rails. Select the product IDs from the review and open the resulting ZIP in Cabinitron's cabinet catalog.
+
+The fitted-stock reader preserves individual ends, backs, rails, shaped bottoms and shelves, and the separate closed door leaves on each face. Resize width or depth to change the corresponding face span. Paired fronts share its change; stock gauges, fixed returns and the toe clearance stay fixed. The shelf follows the cabinet height. A Gola L channel carries its purchased installation envelope. Verify the supplier section, hinge motion and machining before fabrication.
+
+Whole-corner packages require a reader supporting the [fitted-stock proposal](https://github.com/from-trees/ctron-parametric-object/tree/b3991f329723a75dedfb8afc60e8ac6782cd1c6b/proposals/fitted-stock). The original v1 adapter remains available for rectangular layouts and standalone bottom export.

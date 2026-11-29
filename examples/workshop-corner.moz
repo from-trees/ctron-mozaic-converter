@@ -1,0 +1,88 @@
+2
+9
+Mozaik Product Properties File
+<Product ProdName="Workshop two-face corner" Width="1000" Depth="850" Height="800" WStretch="True" HStretch="True" DStretch="True" IsRectShape="False" NoParts="False" UseSUModel="0">
+  <ProductType Type="3" SubType="1" />
+  <TopShapeXml Type="0">
+    <ShapePoint X="450" Y="300" PtType="0" Data="0" />
+    <ShapePoint X="450" Y="0" PtType="0" Data="0" />
+    <ShapePoint X="1000" Y="0" PtType="0" Data="0" />
+    <ShapePoint X="1000" Y="850" PtType="0" Data="0" />
+    <ShapePoint X="0" Y="850" PtType="0" Data="0" />
+    <ShapePoint X="0" Y="300" PtType="0" Data="0" />
+  </TopShapeXml>
+  <CabProdParts>
+    <CabProdPart Name="Bottom" Type="Bottom" L="960" W="810" X="20" Y="20" Z="80" Quan="1" Face="0">
+      <PartShapeXml Type="0">
+        <ShapePoint X="430" Y="280" PtType="1" Data="12" />
+        <ShapePoint X="430" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="960" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="960" Y="810" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="810" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="280" PtType="0" Data="0" />
+      </PartShapeXml>
+    </CabProdPart>
+    <CabProdPart Name="Interior shelf" Type="AdjustableShelf" L="960" W="810" X="20" Y="20" Z="400" Quan="1" Face="0">
+      <PartShapeXml Type="0">
+        <ShapePoint X="430" Y="280" PtType="1" Data="12" />
+        <ShapePoint X="430" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="960" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="960" Y="810" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="810" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="280" PtType="0" Data="0" />
+      </PartShapeXml>
+    </CabProdPart>
+    <CabProdPart Name="Left end" Type="UEnd" L="800" W="550" X="0" Y="850" Z="0" Quan="1" Face="0" R1="Y" A1="-90" R2="Z" A2="180">
+      <PartShapeXml Type="0">
+        <ShapePoint X="0" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="800" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="800" Y="550" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="550" PtType="0" Data="0" />
+      </PartShapeXml>
+    </CabProdPart>
+    <CabProdPart Name="Right end" Type="UEnd" L="800" W="550" X="450" Y="0" Z="0" Quan="1" Face="0" R1="Y" A1="-90" R2="Z" A2="-90">
+      <PartShapeXml Type="0">
+        <ShapePoint X="0" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="800" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="800" Y="550" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="550" PtType="0" Data="0" />
+      </PartShapeXml>
+    </CabProdPart>
+    <CabProdPart Name="Back A" Type="UBack" L="720" W="810" X="980" Y="20" Z="80" Quan="1" Face="0" R1="Y" A1="-90">
+      <PartShapeXml Type="0">
+        <ShapePoint X="0" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="720" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="720" Y="810" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="810" PtType="0" Data="0" />
+      </PartShapeXml>
+    </CabProdPart>
+    <CabProdPart Name="Back B" Type="UBack" L="720" W="960" X="980" Y="830" Z="80" Quan="1" Face="0" R1="Y" A1="-90" R2="Z" A2="90">
+      <PartShapeXml Type="0">
+        <ShapePoint X="0" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="720" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="720" Y="960" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="960" PtType="0" Data="0" />
+      </PartShapeXml>
+    </CabProdPart>
+    <CabProdPart Name="Left face door" Type="Door" L="680" W="275" X="448" Y="0" Z="80" Quan="1" Face="0" R1="Y" A1="-90">
+      <PartShapeXml Type="0">
+        <ShapePoint X="0" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="680" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="680" Y="275" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="275" PtType="0" Data="0" />
+      </PartShapeXml>
+    </CabProdPart>
+    <CabProdPart Name="Return face door" Type="Door" L="680" W="425" X="425" Y="298" Z="80" Quan="1" Face="0" R1="Y" A1="-90" R2="Z" A2="90">
+      <PartShapeXml Type="0">
+        <ShapePoint X="0" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="680" Y="0" PtType="0" Data="0" />
+        <ShapePoint X="680" Y="425" PtType="0" Data="0" />
+        <ShapePoint X="0" Y="425" PtType="0" Data="0" />
+      </PartShapeXml>
+    </CabProdPart>
+  </CabProdParts>
+  <ProductDoors>
+    <ProductDoor FaceIdx="1" X="448" Y="275" Z="80" W="275" H="680" HingeType="Workshop hinge A" HingeEdge="Left" IsDrawerFront="False" />
+    <ProductDoor FaceIdx="6" X="0" Y="298" Z="80" W="425" H="680" HingeType="Workshop hinge B" HingeEdge="Left" IsDrawerFront="False" />
+  </ProductDoors>
+</Product>
