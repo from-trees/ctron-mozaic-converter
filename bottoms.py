@@ -82,9 +82,7 @@ def bottom_profile(part):
     )
 
 
-def component(product, index, thickness, material, grain, treatment):
-    part = product["sourceParts"][index]
-    profile = part["bottomProfile"]
+def treated_contour(profile, treatment):
     points = profile["pointsMM"]
     if profile["insideCorner"] == "sharp":
         if treatment:
@@ -118,6 +116,13 @@ def component(product, index, thickness, material, grain, treatment):
             a, b = d * (1 - math.sin(angle)), d * (1 - math.cos(angle))
             contour.append([x + a * u[0] + b * v[0], y + a * u[1] + b * v[1]])
         contour += points[1:]
+    return contour
+
+
+def component(product, index, thickness, material, grain, treatment):
+    part = product["sourceParts"][index]
+    profile = part["bottomProfile"]
+    contour = treated_contour(profile, treatment)
     # Fan from the outside corner opposite the notch, inside both legs.
     pivot = len(contour) - 3
     loop = contour[pivot:] + contour[:pivot]

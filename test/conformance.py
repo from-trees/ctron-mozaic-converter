@@ -79,3 +79,48 @@ with tempfile.TemporaryDirectory() as tmp:
         cwd=upstream,
         check=True,
     )
+
+    source = "examples/workshop-corner.moz"
+    stock.write_text(
+        json.dumps(
+            {k: 0.7 for k in ("Bottom", "AdjustableShelf", "Door", "UEnd", "UBack")}
+        )
+    )
+    review = Path(tmp) / "corner-review.json"
+    archive = Path(tmp) / "corner.zip"
+    options = ["--stock", stock, "--cabinet-corner", "radius"]
+    subprocess.run(cli + ["review", source, *options, "--output", review], check=True)
+    data = json.loads(review.read_text())
+    subprocess.run(
+        cli
+        + [
+            "pack",
+            source,
+            *options,
+            "--select",
+            data["products"][0]["id"],
+            "--review-id",
+            data["reviewId"],
+            "--output",
+            archive,
+        ],
+        check=True,
+    )
+    with zipfile.ZipFile(archive) as z:
+        manifest = z.read("library.json")
+    js = """
+    import fs from 'node:fs';
+    import Ajv from 'ajv';
+    import {fittedStockTypes} from './proposals/fitted-stock/types.js';
+    const read=path=>JSON.parse(fs.readFileSync(path));
+    const types=fittedStockTypes(read('schemas/v1/types.json'),read('proposals/fitted-stock/schema.json'));
+    const ajv=new Ajv({strict:false}); ajv.addSchema(types);
+    const validate=ajv.compile(read('schemas/v1/package.json'));
+    if(!validate(read(0))) throw Error(JSON.stringify(validate.errors));
+    """
+    subprocess.run(
+        ["node", "--input-type=module", "-e", js],
+        input=manifest,
+        cwd=upstream,
+        check=True,
+    )

@@ -1,6 +1,7 @@
 """Local Mozaik XML product reader and CTRON v1 draft package writer."""
 
 from bottoms import bottom_profile, component
+from corners import corner_parts
 from openings import front_tree
 
 import argparse
@@ -144,7 +145,7 @@ def panel(p, thickness, serial):
     )
 
 
-def inspect_product(name, raw, blobs, names, stock):
+def inspect_product(name, raw, blobs, names, stock, cabinet_corner=None):
     sha = digest(raw)
     entry = {
         "path": name,
@@ -318,7 +319,6 @@ def inspect_product(name, raw, blobs, names, stock):
         not 0 < len(entry["name"].strip()) <= 100
         or not cat
         or r.get("UseSUModel") == "1"
-        or r.get("IsRectShape") != "True"
         or r.get("NoParts") == "True"
         or any(v < 0.0625 or v > 1000 for v in dims.values())
     ):
@@ -347,6 +347,33 @@ def inspect_product(name, raw, blobs, names, stock):
             "reveal",
             "Frameless middle reveal applied as the single native reveal.",
         )
+    if r.get("IsRectShape") != "True":
+        try:
+            if cat != "base" or r.get("IsRectShape") != "False":
+                raise ValueError("Unknown nonrectangular cabinet shape")
+            fitted = corner_parts(r, pieces, doors, stock, cabinet_corner)
+        except (TypeError, ValueError) as exc:
+            note("unsupported", "Corner assembly", str(exc))
+            return entry
+        entry["fittedStockSpec"] = "5ae20b35a022846383c889154a42d4f76b32142a"
+        entry["cornerTreatment"] = cabinet_corner
+        entry["candidate"] = dict(
+            version=1,
+            id="moz-" + entry["id"],
+            name=entry["name"],
+            root=dict(id="interior", type="section", sectionType="open"),
+            parts=fitted,
+            cabinetCategory=cat,
+            reveal=reveal,
+            constructionProfile=dict(hingeSystem="unresolved"),
+            **dims,
+        )
+        note(
+            "approximate",
+            "Corner assembly",
+            f"Closed fitted stock with {cabinet_corner} inside corners. Native resize anchors preserve returns and divide paired fronts. Confirm source equations, hinge motion, banding and toolpaths. Purchased channels use supplier installation envelopes.",
+        )
+        return entry
     try:
         root = front_tree(r, doors, drawers)
     except ValueError as error:
@@ -501,14 +528,16 @@ def inspect_product(name, raw, blobs, names, stock):
     return entry
 
 
-def inspect(path, stock):
+def inspect(path, stock, cabinet_corner=None):
     blobs, names = files(path)
     products = []
     for name, raw in sorted(blobs.items()):
         if not name.lower().endswith(".moz"):
             continue
         try:
-            products.append(inspect_product(name, raw, blobs, names, stock))
+            products.append(
+                inspect_product(name, raw, blobs, names, stock, cabinet_corner)
+            )
         except (ValueError, TypeError, ET.ParseError, IndexError) as err:
             products.append(
                 {
@@ -546,9 +575,13 @@ def package(report, ids):
     for i in ids:
         p = by_id[i]
         mode = (
-            "Explicit rectangular blanks"
-            if "parts" in p["candidate"]
-            else "Opening layout only"
+            f"Fitted corner assembly ({p.get('cornerTreatment')} inside corners); closed leaves; confirm fittings and machining"
+            if any(part.get("fittedStock") for part in p["candidate"].get("parts", []))
+            else (
+                "Explicit rectangular blanks"
+                if "parts" in p["candidate"]
+                else "Opening layout only"
+            )
         )
         hardware = sorted(
             {
@@ -608,13 +641,20 @@ def main():
         choices=["radius", "bevel"],
         help="Confirmed meaning of the source inside corner dimension",
     )
+    ap.add_argument(
+        "--cabinet-corner",
+        choices=["radius", "bevel"],
+        help="Reviewed inside corner treatment for a whole corner-cabinet draft",
+    )
     args = ap.parse_args()
     stock = json.loads(args.stock.read_text()) if args.stock else {}
     if not isinstance(stock, dict) or any(
         type(v) not in (int, float) or not 0 < v <= 3 for v in stock.values()
     ):
         raise ValueError("Use positive inch thicknesses up to 3")
-    report = inspect(args.source, {k.casefold(): v for k, v in stock.items()})
+    report = inspect(
+        args.source, {k.casefold(): v for k, v in stock.items()}, args.cabinet_corner
+    )
     fingerprint = digest(encoded(report))
     if args.action == "review":
         with args.output.open("x") as f:
