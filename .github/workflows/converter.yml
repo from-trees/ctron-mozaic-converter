@@ -1,0 +1,23 @@
+name: Converter
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s test
+      - uses: actions/checkout@v4
+        with:
+          repository: from-trees/ctron-parametric-object
+          ref: 6b28f97b6202028a5ff94deca2b2c13e0f5f1065
+          path: upstream
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix upstream
+      - run: python test/conformance.py upstream

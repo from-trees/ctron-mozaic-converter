@@ -1,0 +1,10 @@
+2
+9
+Mozaik Product Properties File
+<Product UniqueID="EXAMPLE" ProdName="Shop reference door" SourceLib="CTRON examples" Width="450" Height="870" Depth="560" WStretch="True" HStretch="True" DStretch="True" IsRectShape="True" NoParts="False" UseSUModel="0">
+  <ProductType Type="3" SubType="1" SubSubType="1"/>
+  <ProductDoors><ProductDoor HingeType="Example hinge" HingeEdge="Left" X="0" IsDrawerFront="False"/></ProductDoors>
+  <CabProdParts>
+    <CabProdPart Name="Door" Type="Door" Quan="1" W="450" L="700" X="450" Y="0" Z="140" A1="-90" A2="90" A3="0"><PartOpsXml><OperationHole/></PartOpsXml></CabProdPart>
+  </CabProdParts>
+</Product>
